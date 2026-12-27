@@ -8,7 +8,7 @@
  * - 官方嵌入地址 player.bilibili.com/player.html
  * - bvid、aid、cid、p 参数
  *
- * 分 P 使用官方参数 p，不再使用非文档参数 page。
+ * 分 P 使用官方参数 p。B 站分享嵌入代码中的 page 仅作为输入兼容。
  */
 
 const PLAYER_BASE = 'https://player.bilibili.com/player.html'
@@ -43,8 +43,6 @@ export function parseBilibiliVideo(input) {
   const params = readSearchParams(text)
   const bvidMatch = text.match(BVID_PATTERN)
   const aidMatch = text.match(AID_PATTERN)
-
-  // 官方分 P 参数是 p；兼容观看页和旧嵌入代码里的 page
   const pageValue = params.get('p') || params.get('page')
 
   return {
@@ -63,6 +61,11 @@ export function extractPage(input) {
   return parseBilibiliVideo(input).p
 }
 
+export function isWeChatBrowser(userAgent = '') {
+  const ua = userAgent || (typeof navigator !== 'undefined' ? navigator.userAgent : '')
+  return /MicroMessenger/i.test(ua)
+}
+
 export function buildBilibiliPlayerUrl(input, options = {}) {
   const video = parseBilibiliVideo(input)
 
@@ -72,7 +75,9 @@ export function buildBilibiliPlayerUrl(input, options = {}) {
 
   const params = new URLSearchParams()
 
-  // 官方说明：aid、bvid 选择其一即可；如果用户提供了完整嵌入参数，则一并保留
+  // 与 B 站分享嵌入代码保持一致，标记为站外播放
+  params.set('isOutside', 'true')
+
   if (video.bvid) {
     params.set('bvid', video.bvid)
   }
@@ -88,6 +93,7 @@ export function buildBilibiliPlayerUrl(input, options = {}) {
   params.set('p', String(video.p))
   params.set('autoplay', options.autoplay ? '1' : '0')
   params.set('danmaku', options.danmaku ? '1' : '0')
+  params.set('poster', '1')
 
   return `${PLAYER_BASE}?${params.toString()}`
 }

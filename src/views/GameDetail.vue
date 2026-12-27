@@ -98,6 +98,7 @@ watch(
 
 .detail-player {
   width: var(--player-width);
+  max-width: 100%;
 }
 
 .detail-content {
