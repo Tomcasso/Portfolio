@@ -1,0 +1,41 @@
+/* 全局视觉变量：后续改颜色、字体、间距时优先改这里 */
+:root {
+  /* 颜色，按设计稿估算值 */
+  --color-background: #f5f2eb;
+  --color-navbar: #958f8f;
+  --color-card: #958f8f;
+  --color-cover: #ffffff;
+  --color-cover-border: #5b5555;
+  --color-title: #302a2a;
+  --color-text: #302a2a;
+  --color-tag: #625c5c;
+  --color-nav-text: #000000;
+  --color-player-border: #958f8f;
+  --color-player-bg: #ffffff;
+
+  /* 字体 */
+  --font-sans: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+
+  /* 导航栏：1440px 画板下高度约 90px，文字约 31px，右侧留白约 10% */
+  --navbar-height: clamp(56px, 6.25vw, 90px);
+  --navbar-font-size: clamp(18px, 2.15vw, 31px);
+  --navbar-padding-right: 10%;
+  --navbar-link-gap: clamp(18px, 3.1vw, 45px);
+
+  /* 作品集网格：左右留白、卡片间距、卡片比例 */
+  --page-padding-x: 4.3%;
+  --portfolio-padding-top: clamp(36px, 5.9vw, 85px);
+  --portfolio-padding-bottom: clamp(36px, 5.9vw, 85px);
+  --grid-column-gap: 4.17%;
+  --grid-row-gap: clamp(18px, 2.92vw, 42px);
+  /* 卡片内部比例改由 GameCard.vue 按卡片宽度用 cqw 计算，避免再被固定 px / clamp 限制 */
+
+  /* 详情页播放器：宽度约 68.75%，上间距约 80px */
+  --player-width: 68.75%;
+  --player-top-gap: clamp(32px, 5.55vw, 80px);
+  --player-radius: clamp(10px, 1.11vw, 16px);
+  --player-border-width: clamp(3px, 0.3vw, 4px);
+  --detail-text-padding-x: 4.2%;
+  --detail-text-top-gap: clamp(18px, 2.2vw, 32px);
+  --detail-text-size: clamp(16px, 1.67vw, 24px);
+}
