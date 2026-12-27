@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { buildBilibiliPlayerUrl, buildBilibiliWatchUrl, extractBvid } from '../utils/bilibili.js'
+import { buildBilibiliPlayerUrl, buildBilibiliWatchUrl, parseBilibiliVideo } from '../utils/bilibili.js'
 
 const props = defineProps({
   videoUrl: {
@@ -12,7 +12,7 @@ const props = defineProps({
 const iframeRef = ref(null)
 const loadFailed = ref(false)
 
-const bvid = computed(() => extractBvid(props.videoUrl))
+const videoInfo = computed(() => parseBilibiliVideo(props.videoUrl))
 const playerSrc = computed(() => buildBilibiliPlayerUrl(props.videoUrl, { autoplay: false, danmaku: false }))
 const watchUrl = computed(() => buildBilibiliWatchUrl(props.videoUrl))
 const canPlay = computed(() => Boolean(playerSrc.value) && !loadFailed.value)
@@ -41,43 +41,56 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="bilibili-player">
-    <iframe
-      v-if="canPlay"
-      :key="playerSrc"
-      ref="iframeRef"
-      class="bilibili-player-frame"
-      :src="playerSrc"
-      title="游戏演示视频"
-      scrolling="no"
-      frameborder="0"
-      allow="fullscreen; picture-in-picture"
-      allowfullscreen
-      referrerpolicy="no-referrer-when-downgrade"
-      @error="handleIframeError"
-    ></iframe>
+  <div class="bilibili-player-shell">
+    <div class="bilibili-player">
+      <iframe
+        v-if="canPlay"
+        :key="playerSrc"
+        ref="iframeRef"
+        class="bilibili-player-frame"
+        :src="playerSrc"
+        title="游戏演示视频"
+        scrolling="no"
+        frameborder="0"
+        allow="fullscreen; picture-in-picture; encrypted-media"
+        allowfullscreen
+        webkitallowfullscreen
+        mozallowfullscreen
+        playsinline
+        referrerpolicy="no-referrer-when-downgrade"
+        @error="handleIframeError"
+      ></iframe>
 
-    <div v-else class="bilibili-player-fallback">
-      <p v-if="!bvid">当前作品还没有可用的视频地址。</p>
-      <p v-else>视频暂时无法在页面内播放。</p>
-      <a
-        v-if="watchUrl"
-        class="bilibili-player-link"
-        :href="watchUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        前往 Bilibili 观看
-      </a>
+      <div v-else class="bilibili-player-fallback">
+        <p v-if="!videoInfo.bvid && !videoInfo.aid">当前作品还没有可用的视频地址。</p>
+        <p v-else>视频暂时无法在页面内播放。</p>
+      </div>
     </div>
+
+    <!-- 外链失败时仍可前往 B 站观看，不尝试绕过平台限制 -->
+    <a
+      v-if="watchUrl"
+      class="bilibili-watch-link"
+      :href="watchUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      在B站观看
+    </a>
   </div>
 </template>
 
 <style scoped>
+.bilibili-player-shell {
+  width: 100%;
+}
+
 .bilibili-player {
   width: 100%;
   aspect-ratio: 16 / 9;
   background: var(--color-player-bg);
+  border: var(--player-border-width) solid var(--color-player-border);
+  border-radius: var(--player-radius);
   overflow: hidden;
 }
 
@@ -101,8 +114,11 @@ onBeforeUnmount(() => {
   text-align: center;
 }
 
-.bilibili-player-link {
+.bilibili-watch-link {
+  display: inline-block;
+  margin-top: 10px;
   color: var(--color-title);
+  font-size: clamp(14px, 1.2vw, 16px);
   text-decoration: underline;
   cursor: pointer;
 }

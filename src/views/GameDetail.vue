@@ -98,10 +98,6 @@ watch(
 
 .detail-player {
   width: var(--player-width);
-  background: var(--color-player-bg);
-  border: var(--player-border-width) solid var(--color-player-border);
-  border-radius: var(--player-radius);
-  overflow: hidden;
 }
 
 .detail-content {

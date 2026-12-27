@@ -194,7 +194,13 @@ public/data/games.json
 "videoUrl": "BV1xxxxxxxx"
 ```
 
-如果视频有分 P，可以保留分 P 参数：
+也可以直接填写 B 站官方嵌入地址，并保留 `bvid`、`aid`、`cid`、`p`：
+
+```json
+"videoUrl": "https://player.bilibili.com/player.html?bvid=BV1xxxxxxxx&aid=123456&cid=789012&p=1"
+```
+
+如果视频有分 P，请使用官方参数 `p`：
 
 ```json
 "videoUrl": "https://www.bilibili.com/video/BV1xxxxxxxx/?p=2"
