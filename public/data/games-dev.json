@@ -1,0 +1,81 @@
+[
+  {
+    "id": "game13",
+    "order": 1,
+    "section": "dev",
+    "title": "绣春刀",
+    "cover": "images/covers/game13.png",
+    "coverPosition": "center",
+    "summary": "以锦衣卫身份卷入明代疑案，搜证推理，在刀光剑影中追寻真相。",
+    "tags": ["个人项目", "UE", "ARPG"],
+    "videoUrl": "https://www.bilibili.com/video/BV1qy1ZztEm1/",
+    "contentFile": "content/games/game13.md",
+    "visible": true
+  },
+  {
+    "id": "game14",
+    "order": 2,
+    "section": "dev",
+    "title": "异常2000s",
+    "cover": "images/covers/game14.png",
+    "coverPosition": "center",
+    "summary": "误入千禧年诡异办公楼，在规则怪谈与异变敌人间潜行",
+    "tags": ["GameJam", "主程", "Unity"],
+    "videoUrl": "https://www.bilibili.com/video/BV1NY2FzCEL2/",
+    "contentFile": "content/games/game14.md",
+    "visible": true
+  },
+  {
+    "id": "game15",
+    "order": 3,
+    "section": "dev",
+    "title": "蚁源：能量",
+    "cover": "images/covers/game15.png",
+    "coverPosition": "center",
+    "summary": "化身小蚂蚁，采集资源、躲避蜘蛛追捕，在奇妙的地下世界建造家园",
+    "tags": ["GameJam", "程序", "Unity"],
+    "videoUrl": "",
+    "detailImage": "images/details/game15.png",
+    "contentFile": "content/games/game15.md",
+    "visible": true
+  },
+  {
+    "id": "game16",
+    "order": 4,
+    "section": "dev",
+    "title": "魔法特调",
+    "cover": "images/covers/game16.png",
+    "coverPosition": "center",
+    "summary": "白天经营温馨咖啡馆，夜晚调制魔法秘方，满足来客的奇妙心愿",
+    "tags": ["GameJam", "程序", "Unity"],
+    "videoUrl": "https://www.bilibili.com/video/BV1sQ1fzrEzB/",
+    "contentFile": "content/games/game16.md",
+    "visible": true
+  },
+  {
+    "id": "game17",
+    "order": 5,
+    "section": "dev",
+    "title": "零号行动",
+    "cover": "images/covers/game17.png",
+    "coverPosition": "center",
+    "summary": "在陷入丧尸危机的小镇中搜寻物资，杀出重围",
+    "tags": ["个人项目", "Unity", "FPS"],
+    "videoUrl": "https://www.bilibili.com/video/BV1n61ZzcEuE/",
+    "contentFile": "content/games/game17.md",
+    "visible": true
+  },
+  {
+    "id": "game18",
+    "order": 6,
+    "section": "dev",
+    "title": "农场物语",
+    "cover": "images/covers/game18.png",
+    "coverPosition": "center",
+    "summary": "接管家里的农场，亲手播种、收割与经营，体验真实的田园劳作",
+    "tags": ["个人项目", "Unity", "HTC VIVE"],
+    "videoUrl": "https://www.bilibili.com/video/BV1J61ZzcEXt/",
+    "contentFile": "content/games/game18.md",
+    "visible": true
+  }
+]

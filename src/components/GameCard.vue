@@ -124,9 +124,10 @@ function handleImageError() {
 .game-card-summary {
   flex-shrink: 0;
   margin-top: 0.85cqw;
-  color: var(--color-text);
-  font-size: 2.51cqw;
-  font-weight: 400;
+  max-width: 100%;
+  color: #4a4343;
+  font-size: 2.89cqw;
+  font-weight: 600;
   line-height: 1.25;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -149,15 +150,15 @@ function handleImageError() {
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  width: 11.96cqw;
-  height: 4.05cqw;
+  width: auto;
+  height: 4.46cqw;
   box-sizing: border-box;
-  padding: 0;
-  border: 0.29cqw solid var(--color-tag);
+  padding: 0 1.6cqw;
+  border: 0.35cqw solid #4a4343;
   border-radius: 999px;
-  color: var(--color-tag);
+  color: #4a4343;
   font-size: 2.51cqw;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1;
   background: transparent;
   white-space: nowrap;

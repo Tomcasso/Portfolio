@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import BilibiliPlayer from '../components/BilibiliPlayer.vue'
+import DetailBoard from '../components/DetailBoard.vue'
 import MarkdownContent from '../components/MarkdownContent.vue'
 import NotFound from './NotFound.vue'
 import { getGameById, getGameContent } from '../services/games.js'
@@ -74,7 +75,12 @@ watch(
     <main class="page-main detail-main">
       <section v-if="game" class="detail-player-wrap">
         <div class="detail-player">
-          <BilibiliPlayer :video-url="game.videoUrl" />
+          <DetailBoard
+            v-if="game.detailImage"
+            :src="game.detailImage"
+            :title="game.title"
+          />
+          <BilibiliPlayer v-else :video-url="game.videoUrl" />
         </div>
       </section>
 

@@ -28,8 +28,11 @@ function normalizeGame(raw) {
     summary: raw.summary ? String(raw.summary) : '',
     tags: Array.isArray(raw.tags) ? raw.tags.map((tag) => String(tag)) : [],
     videoUrl: raw.videoUrl ? String(raw.videoUrl) : '',
+    detailImage: raw.detailImage ? String(raw.detailImage) : '',
     contentFile: raw.contentFile ? String(raw.contentFile) : '',
-    visible: raw.visible !== false
+    visible: raw.visible !== false,
+    // 未标注分区的现有作品，默认归入「游戏策划与 AI 制作」
+    section: raw.section ? String(raw.section) : 'design'
   }
 }
 
@@ -57,6 +60,15 @@ async function requestText(path) {
   return response.text()
 }
 
+async function requestJsonOptional(path) {
+  try {
+    const data = await requestJson(path)
+    return Array.isArray(data) ? data : []
+  } catch {
+    return []
+  }
+}
+
 export async function getGames() {
   if (gamesCache) {
     return gamesCache
@@ -66,9 +78,17 @@ export async function getGames() {
     return gamesRequest
   }
 
-  gamesRequest = requestJson('data/games.json')
-    .then((data) => {
-      const list = Array.isArray(data) ? data : []
+  gamesRequest = Promise.all([
+    requestJson('data/games.json'),
+    requestJsonOptional('data/games-dev.json'),
+    requestJsonOptional('data/games-other.json')
+  ])
+    .then(([mainData, devData, otherData]) => {
+      const list = [
+        ...(Array.isArray(mainData) ? mainData : []),
+        ...devData,
+        ...otherData
+      ]
       gamesCache = list
         .map(normalizeGame)
         .filter(Boolean)

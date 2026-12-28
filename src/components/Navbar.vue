@@ -3,7 +3,6 @@
  * 导航项配置。后续增加页面时，只需在这里追加一项。
  */
 const navItems = [
-  { label: '首页', to: '/home' },
   { label: '作品集', to: '/portfolio' }
 ]
 </script>

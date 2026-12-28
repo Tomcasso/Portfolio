@@ -1,0 +1,28 @@
+[
+  {
+    "id": "game19",
+    "order": 1,
+    "section": "other",
+    "title": "基于XR的家装设计智慧辅助平台开发",
+    "cover": "images/covers/game19.png",
+    "coverPosition": "center",
+    "summary": "集成网页前端、设备前端、后端服务三大技术栈",
+    "tags": ["Meta Quest", "Unity开发", "前端开发"],
+    "videoUrl": "https://www.bilibili.com/video/BV1bH1ZzVEaZ/",
+    "contentFile": "content/games/game19.md",
+    "visible": true
+  },
+  {
+    "id": "game20",
+    "order": 2,
+    "section": "other",
+    "title": "基于MCP的邮箱agent开发",
+    "cover": "images/covers/game20.png",
+    "coverPosition": "center",
+    "summary": "智能邮箱Agent，实现自然语言驱动的邮件检索、收发与管理",
+    "tags": ["MCP", "全栈开发"],
+    "videoUrl": "https://www.bilibili.com/video/BV1L32FzZEJa/",
+    "contentFile": "content/games/game20.md",
+    "visible": true
+  }
+]
